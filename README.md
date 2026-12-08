@@ -21,7 +21,7 @@ Cada práctica está en su carpeta con su propio README que dice cómo correrla.
 | 12 | Comunicación segura con TLS | [P12-comunicacion-tls](P12-comunicacion-tls) |
 | 13 | Certificado X.509 y conexión punto a punto | [P13-certificado-x509](P13-certificado-x509) |
 | 14 | Certificado SSL en Apache con nombre de dominio | [P14-certificado-ssl-dns](P14-certificado-ssl-dns) |
-| 15 | Fuerza bruta con Hydra | [P15-hydra-kali](P15-hydra-kali) |
+| 15 | Reconocimiento y monitoreo de accesos SSH | [P15-monitoreo-ssh-kali](P15-monitoreo-ssh-kali) |
 
 ## Requisitos
 
