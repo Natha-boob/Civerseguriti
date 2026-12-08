@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Aplicación de Firma y Verificación de Documento</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 600px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        /* Layout en 2 columnas como en la imagen */
+        .layout {
+            display: flex;
+            gap: 30px;
+        }
+        .columna-izquierda, .columna-derecha {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        input[type="file"] {
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 4px;
+            background: #fafafa;
+        }
+        .btn {
+            padding: 12px;
+            border: 1px solid #000;
+            background-color: #e0e0e0;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .btn:hover {
+            background-color: #d0d0d0;
+        }
+        .cuadro-mensaje {
+            border: 1px solid #000;
+            padding: 15px;
+            min-height: 50px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Aplicación de Firma y Verificación de Documento</h2>
+
+    <!-- enctype necesario para subir archivos -->
+    <form method="POST" enctype="multipart/form-data">
+        <div class="layout">
+            
+            <!-- Columna Izquierda: Cargar archivo y Resultado -->
+            <div class="columna-izquierda">
+                <div>
+                    <label><strong>Seleccionar archivo:</strong></label><br><br>
+                    <input type="file" name="archivo" required>
+                </div>
+
+                <div class="cuadro-mensaje">
+                    {% if mensaje %}
+                        <strong>{{ mensaje }}</strong>
+                    {% else %}
+                        Cuadro que diga documento validado o alterado
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Botones -->
+            <div class="columna-derecha">
+                <button type="submit" name="accion" value="firmar" class="btn">botón firmar</button>
+                <button type="submit" name="accion" value="verificar" class="btn">botón verificar</button>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
