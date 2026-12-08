@@ -1,0 +1,4 @@
+private*.pem
+*.key
+firma_documento.bin
+__pycache__/
